@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orbit Foundry</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="stage" aria-label="Interactive orbital sculpture">
+        <canvas id="space" aria-hidden="true"></canvas>
+        <div class="hud">
+          <div>
+            <p class="eyebrow">Generative orbital instrument</p>
+            <h1>Orbit Foundry</h1>
+          </div>
+          <div class="readout" id="readout">Seed 48291</div>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="Simulation controls">
+        <div class="brand">
+          <span class="mark"></span>
+          <div>
+            <strong>Forge Mode</strong>
+            <span>Draw gravity, turbulence, and trails into motion.</span>
+          </div>
+        </div>
+
+        <label>
+          <span>Gravity</span>
+          <input id="gravity" type="range" min="0.2" max="3" value="1.35" step="0.01">
+        </label>
+
+        <label>
+          <span>Turbulence</span>
+          <input id="turbulence" type="range" min="0" max="2" value="0.58" step="0.01">
+        </label>
+
+        <label>
+          <span>Orbiters</span>
+          <input id="count" type="range" min="24" max="160" value="96" step="1">
+        </label>
+
+        <label>
+          <span>Trail Length</span>
+          <input id="trail" type="range" min="0.03" max="0.28" value="0.12" step="0.01">
+        </label>
+
+        <div class="actions">
+          <button id="randomize" type="button">New System</button>
+          <button id="freeze" type="button" aria-pressed="false">Pause</button>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <div>
+            <span>Velocity</span>
+            <strong id="velocity">0.00</strong>
+          </div>
+          <div>
+            <span>Drift</span>
+            <strong id="drift">0.00</strong>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
